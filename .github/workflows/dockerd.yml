@@ -4,15 +4,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-on:
-  # TODO: add event to build on command in PR (e.g., /test-dockerd)
-  workflow_dispatch:
-    inputs:
-      version:
-        description: 'Docker version'
-        required: true
-        default: '20.10.13'
-
+on: workflow_dispatch
 env:
   REPO_SLUG_ORIGIN: "moby/buildkit:latest"
   CACHE_GHA_SCOPE_IT: "integration-tests"
