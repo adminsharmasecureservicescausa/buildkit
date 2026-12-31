@@ -13,22 +13,7 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
-on:
-  workflow_dispatch:
-    inputs:
-      source-tag:
-        description: 'BuildKit source Docker tag'
-        required: true
-        default: 'latest'
-      dest-tag:
-        description: 'Default BuildKit Docker tag for buildx'
-        required: true
-        default: 'buildx-stable-1'
-      dry-run:
-        description: 'Dry run'
-        required: false
-        default: 'true'
-
+on: workflow_dispatch
 env:
   REPO_SLUG_TARGET: "moby/buildkit"
   BUILDX_VERSION: "v0.8.2"  # leave empty to use the one available on GitHub virtual environment
